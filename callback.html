@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đã kết nối - Nếu Như</title>
+<body style="max-width:40rem;margin:3rem auto;padding:0 1rem;font-family:sans-serif;line-height:1.6">
+<h1>Đăng nhập xong</h1>
+<p>Sao chép mã bên dưới và dán vào công cụ Nếu Như trên máy tính của chủ kênh. Không chia sẻ mã này cho ai.</p>
+<p><code id="code" style="word-break:break-all"></code></p>
+<p id="err" style="color:#b00"></p>
+<script>
+const q = new URLSearchParams(location.search);
+document.getElementById("code").textContent = q.get("code") || "";
+if (!q.get("code")) document.getElementById("err").textContent = q.get("error_description") || q.get("error") || "Không có mã trong địa chỉ này.";
+</script>
+<p><a href="index.html">Trang chủ</a></p>
+</body>
+</html>
